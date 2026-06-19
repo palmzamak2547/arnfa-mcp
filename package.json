@@ -12,16 +12,30 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "smoke": "node dist/smoke.js"
+    "smoke": "node dist/smoke.js",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "mcp",
+    "model-context-protocol",
     "arnfa",
     "weather",
     "thailand",
-    "trip-planner"
+    "trip-planner",
+    "open-data"
   ],
   "license": "MIT",
+  "homepage": "https://arnfa.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/palmzamak2547/arnfa-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/palmzamak2547/arnfa-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.4",
     "zod": "^3.23.8"
