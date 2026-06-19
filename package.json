@@ -1,16 +1,26 @@
 {
   "name": "arnfa-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "MCP server for Arnfa — weather-aware trip planning across Thailand. Ask any AI agent to read the sky and plan a day in 150+ areas.",
   "type": "module",
-  "bin": { "arnfa-mcp": "dist/index.js" },
-  "files": ["dist"],
+  "bin": {
+    "arnfa-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
     "smoke": "node dist/smoke.js"
   },
-  "keywords": ["mcp", "arnfa", "weather", "thailand", "trip-planner"],
+  "keywords": [
+    "mcp",
+    "arnfa",
+    "weather",
+    "thailand",
+    "trip-planner"
+  ],
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.4",
