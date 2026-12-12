@@ -1,0 +1,12 @@
+{
+  "@modelcontextprotocol/sdk": {
+    "wanted": "1.32.2",
+    "latest": "1.32.2",
+    "dependent": "arnfa-mcp"
+  },
+  "zod": {
+    "wanted": "3.25.76",
+    "latest": "4.6.7",
+    "dependent": "arnfa-mcp"
+  }
+}
