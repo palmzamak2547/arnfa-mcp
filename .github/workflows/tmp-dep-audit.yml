@@ -1,0 +1,31 @@
+name: tmp-dep-audit
+on:
+  push:
+    branches: ['claude/dep-audit-tmp']
+    paths: ['.github/workflows/tmp-dep-audit.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: audit and fix lockfile only
+        working-directory: .
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/.audit"
+          npm audit --json > "$GITHUB_WORKSPACE/.audit/before.json" || true
+          npm audit --omit=dev --json > "$GITHUB_WORKSPACE/.audit/before-prod.json" || true
+          npm audit fix --package-lock-only --ignore-scripts > "$GITHUB_WORKSPACE/.audit/fix.log" 2>&1 || true
+          npm audit --json > "$GITHUB_WORKSPACE/.audit/after.json" || true
+          npm audit --omit=dev --json > "$GITHUB_WORKSPACE/.audit/after-prod.json" || true
+          npm outdated --json > "$GITHUB_WORKSPACE/.audit/outdated.json" || true
+      - name: commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A .audit ./package-lock.json
+          git commit -m "tmp: audit results" && git push
